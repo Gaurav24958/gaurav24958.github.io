@@ -444,6 +444,7 @@
     position: sticky !important;
     top: var(--nav-height) !important;
     height: calc(100vh - var(--nav-height)) !important;
+    height: calc(100dvh - var(--nav-height)) !important;
     width: 100vw !important;
     overflow: hidden !important;
     z-index: 10 !important;
@@ -452,6 +453,7 @@
   .life-page .life-track {
     position: relative !important;
     height: calc(100vh - var(--nav-height)) !important;
+    height: calc(100dvh - var(--nav-height)) !important;
     width: 100vw !important;
     overflow: hidden !important;
     display: block !important;
@@ -464,7 +466,7 @@
     left: 1rem !important;
     width: calc(100vw - 2rem) !important;
     height: calc(100vh - var(--nav-height) - 4.75rem) !important;
-    will-change: transform !important;
+    height: calc(100dvh - var(--nav-height) - 4.75rem) !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-start !important;
@@ -475,6 +477,7 @@
     border: 1px solid var(--color-border) !important;
     border-radius: 12px !important;
     transform: translateY(100vh);
+    transform: translateY(100dvh);
     opacity: 0;
     pointer-events: none;
     transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1),
@@ -484,6 +487,7 @@
   /* Outgoing card exits UPWARD: ease-in duration 350ms */
   .life-page .chapter-panel.is-above {
     transform: translateY(-100vh) !important;
+    transform: translateY(-100dvh) !important;
     opacity: 0 !important;
     pointer-events: none !important;
     transition: transform 350ms cubic-bezier(0.4, 0, 1, 1),
@@ -501,6 +505,7 @@
 
   .life-page .chapter-panel.is-below {
     transform: translateY(100vh) !important;
+    transform: translateY(100dvh) !important;
     opacity: 0 !important;
     pointer-events: none !important;
   }
@@ -665,10 +670,9 @@
     border-radius: 50%;
     background: var(--color-accent) !important;
     position: absolute;
-    left: var(--dot-progress-mobile, 0%);
-    transform: translate(-50%, -2.5px);
+    left: 0;
+    transform: translate(calc(var(--dot-x-mobile, 0px) - 50%), -2.5px);
     top: 0;
-    will-change: left;
   }
 
   /* prefers-reduced-motion: switch instantly */
@@ -971,5 +975,27 @@
 
   .project-detail-header h1 {
     font-size: 1.75rem !important;
+  }
+}
+/* ─── Touch screens: no sticky hover movement ───
+   On devices without hover, a tap leaves :hover applied, so lifted cards
+   and nudged buttons stay stuck. Keep their resting position there.
+   (Photo stack and Life collage hovers are intentional tap reveals.) */
+@media (hover: none) {
+  .card:hover,
+  .project-card:hover,
+  .thought-card:hover,
+  .pipeline-step:hover,
+  .sidebar-tag:hover,
+  .btn-primary-action:hover,
+  .btn-secondary-action:hover,
+  .project-back-btn:hover,
+  .project-modal__close:hover,
+  .wishlist-item:hover,
+  .chapter-action-link:hover,
+  .desktop-scroll-guide__pill:hover,
+  .project-card:hover .project-card__cta,
+  .journey-back-link:hover .chapter-arrow {
+    transform: none !important;
   }
 }

@@ -14,7 +14,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gaurav Boob — Ireland Chapter</title>
-  <link rel="stylesheet" href="/css/style.css?v=20261001" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+  <link rel="preload" as="image" href="/assets/ireland/hero-poster.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="/css/style.css?v=20261117" />
   <script>
     if (sessionStorage.getItem('chapter-switching') === 'true') {
       const style = document.createElement('style');
@@ -75,7 +79,7 @@
   </nav>
 
   <section class="hero ireland-hero">
-    <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto"
+    <video class="hero-video" muted loop playsinline webkit-playsinline preload="metadata"
       poster="/assets/ireland/hero-poster.jpg" src="/assets/ireland/hero-bg.mp4">
       <source src="/assets/ireland/hero-bg.mp4" type="video/mp4" />
     </video>
@@ -142,7 +146,7 @@
   </footer>
 
   <div class="curtain"></div>
-  <script src="/js/main.js?v=20261001" defer></script>
+  <script src="/js/main.js?v=20261117" defer></script>
 </body>
 
 </html>

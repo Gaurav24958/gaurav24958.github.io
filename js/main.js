@@ -1,3 +1,43 @@
+/* ─── Frame loop ───
+   One requestAnimationFrame loop for the whole page. Tasks are functions
+   that run once per frame and return true while they still need frames
+   (e.g. a lerp that hasn't settled). The loop sleeps when nothing is
+   moving, wakes on scroll/resize, and stops while the tab is hidden. */
+const frameLoop = (() => {
+  const tasks = new Set();
+  let id = 0;
+
+  function tick(time) {
+    id = 0;
+    let again = false;
+    tasks.forEach((task) => {
+      if (task(time)) again = true;
+    });
+    if (again) request();
+  }
+
+  function request() {
+    if (!id && !document.hidden) id = requestAnimationFrame(tick);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      cancelAnimationFrame(id);
+      id = 0;
+    } else {
+      request();
+    }
+  });
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request, { passive: true });
+  window.addEventListener('load', request);
+
+  return {
+    add(task) { tasks.add(task); request(); },
+    request,
+  };
+})();
+
 function initHamburger() {
   const hamburger = document.getElementById('nav-hamburger');
   const mobileMenu = document.getElementById('nav-mobile-menu');
@@ -259,134 +299,122 @@ function initLifePage() {
     { name: 'Ireland' }
   ];
 
+  const labelsWrapper = nav.querySelector('.life-nav-labels');
+  const progressLine = nav.querySelector('.life-nav-progress-line');
+  const betweenGuide = document.getElementById('college-scroll-guide');
+
   // State
   let targetX = 0;
   let currentX = 0;
   let dotLeft = 0;
   let displayedChapterIndex = 0;
   let isTransitioning = false;
+  let moving = false;
+  let navShown = null;
+
+  // Viewport metrics, read once and refreshed on resize (not every frame)
+  let vw = window.innerWidth;
+  let vh = window.innerHeight;
+  let lineWidth = progressLine ? progressLine.offsetWidth : 0;
+  window.addEventListener('resize', () => {
+    vw = window.innerWidth;
+    vh = window.innerHeight;
+    lineWidth = progressLine ? progressLine.offsetWidth : 0;
+  }, { passive: true });
 
   // Set initial labels
   labelLeft.textContent = chapters[0].name;
   labelRight.textContent = chapters[1].name;
 
-  // Mobile Intersection Observer for scroll reveals
-  const mobileObserver = new IntersectionObserver((entries) => {
-    if (window.innerWidth <= 768) {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-active');
-        }
-      });
-    }
-  }, {
-    threshold: 0.15
-  });
+  function setMoving(isMoving) {
+    if (isMoving === moving) return;
+    moving = isMoving;
+    // Promote the 500vw track to its own layer only while it moves
+    track.style.willChange = isMoving ? 'transform' : '';
+  }
 
-  panels.forEach(panel => {
-    mobileObserver.observe(panel);
-  });
-
-  // Main scroll loop
-  function updateScroll() {
-    if (window.innerWidth <= 768) {
-      // Mobile cleanup
+  function render() {
+    if (vw <= 768) {
+      // Resized down to mobile: hand over to the stacked layout
       track.style.transform = '';
       nav.style.opacity = '';
-      requestAnimationFrame(updateScroll);
-      return;
+      setMoving(false);
+      return false;
     }
 
     const rect = container.getBoundingClientRect();
-    const scrollTop = window.scrollY;
+    const scrollRange = rect.height - vh;
+    const scrollOffset = -rect.top;
 
-    // Absolute position of the container top
-    const containerTop = rect.top + scrollTop;
-    const scrollRange = rect.height - window.innerHeight;
-    const scrollOffset = scrollTop - containerTop;
-
-    // Calculate progress (0 to 1)
+    // Progress through the journey (0 to 1)
     let progress = scrollOffset / scrollRange;
     progress = Math.max(0, Math.min(1, progress));
 
-    // Show/hide navigation based on scroll offset (hide during intro section and when footer is visible)
-    if (scrollOffset < 0 || progress >= 0.99) {
-      nav.style.opacity = '0';
-      nav.style.pointerEvents = 'none';
-    } else {
-      nav.style.opacity = '1';
-      nav.style.pointerEvents = 'auto';
+    // Hide the chapter nav during the intro and once the footer arrives
+    const showNav = !(scrollOffset < 0 || progress >= 0.99);
+    if (showNav !== navShown) {
+      navShown = showNav;
+      nav.style.opacity = showNav ? '1' : '0';
+      nav.style.pointerEvents = showNav ? 'auto' : 'none';
     }
 
-    // Calculate target translation (translates left by 400vw)
-    const maxTranslate = (panels.length - 1) * window.innerWidth;
+    // Lerp the horizontal track toward its target
+    const maxTranslate = (panels.length - 1) * vw;
     targetX = -progress * maxTranslate;
-
-    // Lerp translation
     currentX += (targetX - currentX) * 0.08;
+
+    // Lerp the progress dot
+    const targetDotProgress = progress * 100;
+    dotLeft += (targetDotProgress - dotLeft) * 0.1;
+
+    const settled = Math.abs(targetX - currentX) < 0.5 && Math.abs(targetDotProgress - dotLeft) < 0.05;
+    if (settled) {
+      currentX = targetX;
+      dotLeft = targetDotProgress;
+    }
+    setMoving(!settled);
+
     track.style.transform = `translateX(${currentX}px)`;
+    nav.style.setProperty('--dot-x', `${(dotLeft / 100) * lineWidth}px`);
 
-    // Calculate current chapter index
-    const chapterHeight = window.innerHeight;
-    const currentIdx = Math.max(0, Math.min(panels.length - 1, Math.floor(scrollOffset / chapterHeight)));
-
-    // Trigger blur transition if chapter index changes
+    // Swap chapter labels with a short blur when the chapter changes
+    const currentIdx = Math.max(0, Math.min(panels.length - 1, Math.floor(scrollOffset / vh)));
     if (currentIdx !== displayedChapterIndex && !isTransitioning) {
       isTransitioning = true;
-      const labelsWrapper = nav.querySelector('.life-nav-labels');
-      if (labelsWrapper) {
-        labelsWrapper.classList.add('is-blurring');
-      }
+      if (labelsWrapper) labelsWrapper.classList.add('is-blurring');
 
       setTimeout(() => {
         displayedChapterIndex = currentIdx;
-
-        // Update labels
         labelLeft.textContent = chapters[displayedChapterIndex].name;
         labelRight.textContent = displayedChapterIndex < chapters.length - 1 ? chapters[displayedChapterIndex + 1].name : '';
-
-        // Unblur labels
-        if (labelsWrapper) {
-          labelsWrapper.classList.remove('is-blurring');
-        }
+        if (labelsWrapper) labelsWrapper.classList.remove('is-blurring');
 
         setTimeout(() => {
           isTransitioning = false;
+          frameLoop.request();
         }, 250);
       }, 250);
     }
 
-    // Lerp dot position smoothly across the entire range
-    const targetDotProgress = progress * 100;
-    dotLeft += (targetDotProgress - dotLeft) * 0.1;
-    nav.style.setProperty('--dot-progress', `${dotLeft}%`);
-
-    // Trigger entrance animation for panels when they enter the viewport
+    // Activate panels as they slide into view (positions are known from
+    // the track offset, so no per-panel layout reads are needed)
     panels.forEach((panel, idx) => {
-      const panelRect = panel.getBoundingClientRect();
-      if (panelRect.left < window.innerWidth * 0.8 && panelRect.right > window.innerWidth * 0.2) {
+      const left = idx * vw + currentX;
+      if (left < vw * 0.8 && left + vw > vw * 0.2) {
         panel.classList.add('is-active');
       }
     });
 
-    // Desktop Slow Scroll Guide: strictly at the end of Chapter 3 scroll, before Chapter 4
-    const betweenGuide = document.getElementById('college-scroll-guide');
+    // Desktop slow-scroll guide: only at the end of Chapter 3, before Chapter 4
     if (betweenGuide) {
-      const currentRatio = scrollOffset / chapterHeight;
-      // Appears only at the end of Chapter 3 scroll (2.70 to 2.98)
-      // Not shown at the beginning (< 2.70) and disappears once reaching Chapter 4 (>= 2.98)
-      if (currentRatio >= 2.70 && currentRatio < 2.98) {
-        betweenGuide.classList.add('is-active');
-      } else {
-        betweenGuide.classList.remove('is-active');
-      }
+      const currentRatio = scrollOffset / vh;
+      betweenGuide.classList.toggle('is-active', currentRatio >= 2.70 && currentRatio < 2.98);
     }
 
-    requestAnimationFrame(updateScroll);
+    return !settled;
   }
 
-  // Start loop
-  requestAnimationFrame(updateScroll);
+  frameLoop.add(render);
 }
 
 function initLifePageMobile() {
@@ -427,8 +455,17 @@ function initLifePageMobile() {
   }
 
   const navMobile = document.querySelector('.life-nav-mobile');
+  const mobileTrack = navMobile ? navMobile.querySelector('.life-nav-mobile__track') : null;
+  const labelLeftMobile = document.getElementById('nav-label-left-mobile');
+  const labelRightMobile = document.getElementById('nav-label-right-mobile');
+  const labelsWrapperMobile = document.querySelector('.life-nav-mobile-labels');
 
   let activeIndex = -1;
+  let navShown = null;
+  let trackWidth = mobileTrack ? mobileTrack.offsetWidth : 0;
+  window.addEventListener('resize', () => {
+    trackWidth = mobileTrack ? mobileTrack.offsetWidth : 0;
+  }, { passive: true });
 
   // Set initial panel states
   panels.forEach((panel, i) => {
@@ -441,10 +478,10 @@ function initLifePageMobile() {
     }
   });
 
-  function handleMobileScroll() {
-    if (window.innerWidth > 768) return;
+  // Runs at most once per frame, only when the page scrolls or resizes
+  function renderMobile() {
+    if (window.innerWidth > 768) return false;
 
-    const scrollTop = window.scrollY;
     const rect = container.getBoundingClientRect();
     const scrollOffset = navHeight - rect.top;
     const panelScrollHeight = window.innerHeight - navHeight;
@@ -470,50 +507,36 @@ function initLifePageMobile() {
       });
 
       // Update mobile labels
-      const labelLeftMobile = document.getElementById('nav-label-left-mobile');
-      const labelRightMobile = document.getElementById('nav-label-right-mobile');
       if (labelLeftMobile && labelRightMobile) {
-        const labelsWrapperMobile = document.querySelector('.life-nav-mobile-labels');
-        if (labelsWrapperMobile) {
-          labelsWrapperMobile.classList.add('is-blurring');
-        }
+        if (labelsWrapperMobile) labelsWrapperMobile.classList.add('is-blurring');
 
         setTimeout(() => {
           labelLeftMobile.textContent = chapters[chapterIndex].name;
           labelRightMobile.textContent = chapterIndex < chapters.length - 1 ? chapters[chapterIndex + 1].name : '';
-
-          if (labelsWrapperMobile) {
-            labelsWrapperMobile.classList.remove('is-blurring');
-          }
+          if (labelsWrapperMobile) labelsWrapperMobile.classList.remove('is-blurring');
         }, 200);
       }
 
       activeIndex = chapterIndex;
     }
 
-    // Update dot position
     if (navMobile) {
-      const dotProgress = progress * 100;
-      navMobile.style.setProperty('--dot-progress-mobile', `${dotProgress}%`);
-    }
+      // Dot position (transform, not left)
+      navMobile.style.setProperty('--dot-x-mobile', `${progress * trackWidth}px`);
 
-    // Show/hide navigation based on boundaries
-    if (navMobile) {
-      if (scrollOffset < 0 || progress >= 0.99) {
-        navMobile.style.opacity = '0';
-        navMobile.style.pointerEvents = 'none';
-      } else {
-        navMobile.style.opacity = '1';
-        navMobile.style.pointerEvents = 'auto';
+      // Show/hide navigation based on boundaries
+      const showNav = !(scrollOffset < 0 || progress >= 0.99);
+      if (showNav !== navShown) {
+        navShown = showNav;
+        navMobile.style.opacity = showNav ? '1' : '0';
+        navMobile.style.pointerEvents = showNav ? 'auto' : 'none';
       }
     }
+
+    return false;
   }
 
-  // Listen to scroll events
-  window.addEventListener('scroll', handleMobileScroll, { passive: true });
-
-  // Call initially to set correct state
-  handleMobileScroll();
+  frameLoop.add(renderMobile);
 }
 
 function initTypingAnimation() {
@@ -1357,40 +1380,60 @@ function initHeroVideo() {
   const heroVideo = document.querySelector('.hero-video');
   if (!heroVideo) return;
 
-  // Force DOM properties required by iOS Safari / WebKit for autoplay
+  // Force DOM properties required by iOS Safari / WebKit for inline playback
   heroVideo.muted = true;
   heroVideo.defaultMuted = true;
   heroVideo.playsInline = true;
   heroVideo.setAttribute('playsinline', '');
   heroVideo.setAttribute('webkit-playsinline', '');
 
-  const startPlayback = () => {
+  // Data saver or reduced motion: keep the poster, never download the video
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (connection && connection.saveData) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let inView = false;
+  let unlockArmed = false;
+
+  const armUnlock = () => {
+    // Autoplay blocked (e.g. iOS Low Power Mode): start on first interaction
+    if (unlockArmed) return;
+    unlockArmed = true;
+    const events = ['touchstart', 'touchend', 'click', 'scroll'];
+    const unlock = () => {
+      events.forEach((evt) => window.removeEventListener(evt, unlock));
+      unlockArmed = false;
+      if (inView && !document.hidden) heroVideo.play().catch(() => {});
+    };
+    events.forEach((evt) => window.addEventListener(evt, unlock, { passive: true }));
+  };
+
+  const play = () => {
     const playPromise = heroVideo.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // Autoplay blocked by iOS Low Power Mode or Safari policy.
-        // Start playback on first interaction (tap, touch, scroll)
-        const unlock = () => {
-          heroVideo.play().catch(() => {});
-          ['touchstart', 'touchend', 'click', 'scroll'].forEach((evt) => {
-            window.removeEventListener(evt, unlock);
-          });
-        };
-        ['touchstart', 'touchend', 'click', 'scroll'].forEach((evt) => {
-          window.addEventListener(evt, unlock, { once: true, passive: true });
-        });
-      });
+    if (playPromise !== undefined) playPromise.catch(armUnlock);
+  };
+
+  const sync = () => {
+    if (inView && !document.hidden) {
+      if (heroVideo.paused) play();
+    } else if (!heroVideo.paused) {
+      heroVideo.pause();
     }
   };
 
-  startPlayback();
+  // Play only while the hero is on screen
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    }, { threshold: 0 }).observe(heroVideo);
+  } else {
+    inView = true;
+    sync();
+  }
 
-  // Resume when returning from another tab or app
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && heroVideo.paused) {
-      startPlayback();
-    }
-  });
+  // Pause in background tabs, resume on return
+  document.addEventListener('visibilitychange', sync);
 }
 
 document.addEventListener('DOMContentLoaded', () => {

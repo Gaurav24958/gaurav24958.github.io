@@ -77,3 +77,7 @@ img {
 input, textarea, select {
   font: inherit;
 }
+
+a, button, summary, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}

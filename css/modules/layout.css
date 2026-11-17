@@ -55,6 +55,7 @@ section {
 section.hero {
   position: relative;
   height: calc(100vh - var(--nav-height, 70px));
+  height: calc(100dvh - var(--nav-height, 70px));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -147,6 +148,7 @@ section.hero {
   .projects-page body {
     height: auto;
     min-height: 100vh;
+    min-height: 100dvh;
   }
 
   .projects-page body {
