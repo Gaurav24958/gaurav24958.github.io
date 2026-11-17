@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T00:00:00Z",
+  "title": "Design System: gaurav.life",
+  "extensions": {
+    "colorMeta": {
+      "india-accent": { "role": "primary", "displayName": "Terracotta" },
+      "ireland-accent": { "role": "primary", "displayName": "Emerald" },
+      "india-accent-2": { "role": "secondary", "displayName": "Deep Red" },
+      "ireland-accent-2": { "role": "secondary", "displayName": "Forest" },
+      "india-bg": { "role": "neutral", "displayName": "Dark Earth" },
+      "ireland-bg": { "role": "neutral", "displayName": "Deep Pine" },
+      "india-text": { "role": "neutral", "displayName": "Cream" },
+      "ireland-text": { "role": "neutral", "displayName": "Mist" }
+    },
+    "shadows": [
+      { "name": "shadow-card", "value": "0 2px 8px rgba(0, 0, 0, 0.06)", "purpose": "Cards at rest." },
+      { "name": "shadow-card-hover", "value": "0 8px 28px rgba(0, 0, 0, 0.12)", "purpose": "Cards on hover." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Every entrance." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "On-screen movement." },
+      { "name": "duration-base", "value": "300ms", "purpose": "UI state; 0.01ms under reduced motion." }
+    ],
+    "breakpoints": [ { "name": "mobile", "value": "768px" } ]
+  },
+  "components": [
+    {
+      "name": "Primary Button", "kind": "button", "refersTo": "button-primary",
+      "description": "Accent-filled action.",
+      "html": "<a class=\"ds-btn\" href=\"#\">View projects</a>",
+      "css": ".ds-btn{display:inline-block;font-family:Inter,sans-serif;font-weight:500;padding:.75rem 1.5rem;border-radius:6px;border:2px solid var(--color-accent,#E07B39);background:var(--color-accent,#E07B39);color:#fff;text-decoration:none;transition:all 300ms ease}.ds-btn:hover{background:var(--color-accent-2,#C0392B);border-color:var(--color-accent-2,#C0392B)}"
+    },
+    {
+      "name": "Card", "kind": "card", "refersTo": "card",
+      "description": "Content card with soft shadow.",
+      "html": "<div class=\"ds-card\"><h3>Project</h3><p>Short description.</p></div>",
+      "css": ".ds-card{background:var(--color-bg-alt,#2A1A05);border:1px solid var(--color-border,#D4B896);border-radius:8px;padding:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:all 300ms ease}.ds-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.12);transform:translateY(-4px)}"
+    },
+    {
+      "name": "Tag", "kind": "chip", "refersTo": "tag",
+      "description": "Mono tech tag.",
+      "html": "<span class=\"ds-tag\">Python</span>",
+      "css": ".ds-tag{font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:500;padding:.4rem .8rem;background:rgba(255,255,255,.05);border:1px solid var(--color-border,#D4B896);border-radius:20px;color:var(--color-text-muted,#C49A6C)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Two Chapters, One Story",
+    "rules": [
+      { "name": "The Chapter Token Rule", "section": "colors", "body": "New CSS uses var(--color-*) tokens only." },
+      { "name": "The Accent Marks Meaning Rule", "section": "colors", "body": "The accent never fills a large area." },
+      { "name": "The Serif For Names Rule", "section": "typography", "body": "EB Garamond is for names, chapter titles, stat numbers and firsts." },
+      { "name": "The No New Shadows Rule", "section": "elevation", "body": "New elements never add a shadow." }
+    ]
+  }
+}
