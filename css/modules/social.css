@@ -1,8 +1,8 @@
 /* ─── Social icon links ───
    One <nav class="social-links"> lives in every page footer.
    Desktop (≥1025px): pulled out of the footer into a fixed rail on the left edge.
-   Smaller screens:   stays in the footer as a row of icons.
-   India home also has a .social-links--hero copy, shown beside the photo on mobile. */
+   Mobile (≤768px):   pulled out into a fixed pill-shaped rail on the left edge.
+   Tablet (769–1024): stays in the footer as a row of icons. */
 
 .social-links {
   display: flex;
@@ -35,11 +35,6 @@
   height: 20px;
 }
 
-/* Hero copy is mobile-only */
-.social-links--hero {
-  display: none;
-}
-
 /* Desktop: fixed rail on the left edge, with a line running down to the bottom */
 @media (min-width: 1025px) {
   .site-footer .social-links {
@@ -68,24 +63,27 @@
   }
 }
 
-/* Mobile: icon column to the left of the India hero photo */
+/* Mobile: fixed rail on the left edge. Page text runs close to the edge here,
+   so the rail gets its own background to stay legible over content. */
 @media (max-width: 768px) {
-  [data-chapter="india"] .hero-photo {
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  [data-chapter="india"] .social-links--hero {
-    display: flex;
+  .site-footer .social-links {
+    position: fixed;
+    left: 0.5rem;
+    bottom: 1rem;
+    z-index: 90;
     flex-direction: column;
-    flex-shrink: 0;
-    gap: 1.25rem;
+    gap: 0.9rem;
     margin: 0;
+    padding: 0.6rem 0.35rem;
+    background: var(--color-bg-alt);
+    border: 1px solid color-mix(in srgb, var(--color-border) 35%, transparent);
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
   }
 
-  [data-chapter="india"] .hero-photo .hero-photo-stack {
-    flex-shrink: 1;
-    max-width: calc(100vw - 2.5rem - 2.5rem);
+  .site-footer .social-links svg {
+    width: 18px;
+    height: 18px;
   }
 }
 
