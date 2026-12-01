@@ -1,0 +1,101 @@
+/* ─── Social icon links ───
+   One <nav class="social-links"> lives in every page footer.
+   Desktop (≥1025px): pulled out of the footer into a fixed rail on the left edge.
+   Smaller screens:   stays in the footer as a row of icons.
+   India home also has a .social-links--hero copy, shown beside the photo on mobile. */
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.social-links a {
+  display: inline-flex;
+  padding: 0.2rem;
+  color: var(--color-text-muted);
+  opacity: 0.85;
+  transition:
+    color 150ms ease,
+    opacity 150ms ease,
+    transform 200ms var(--ease-out);
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  color: var(--color-accent);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.social-links svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Hero copy is mobile-only */
+.social-links--hero {
+  display: none;
+}
+
+/* Desktop: fixed rail on the left edge, with a line running down to the bottom */
+@media (min-width: 1025px) {
+  .site-footer .social-links {
+    position: fixed;
+    left: 1.75rem;
+    bottom: 0;
+    z-index: 90;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 0;
+  }
+
+  .site-footer .social-links::after {
+    content: '';
+    width: 1px;
+    height: 5.5rem;
+    background: var(--color-text-muted);
+    opacity: 0.45;
+  }
+}
+
+/* India home hero text starts 2rem from the edge below ~1340px: clear the rail */
+@media (min-width: 1025px) and (max-width: 1340px) {
+  [data-chapter="india"] .hero-grid {
+    padding-left: 5rem;
+  }
+}
+
+/* Mobile: icon column to the left of the India hero photo */
+@media (max-width: 768px) {
+  [data-chapter="india"] .hero-photo {
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  [data-chapter="india"] .social-links--hero {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 1.25rem;
+    margin: 0;
+  }
+
+  [data-chapter="india"] .hero-photo .hero-photo-stack {
+    flex-shrink: 1;
+    max-width: calc(100vw - 2.5rem - 2.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-links a {
+    transition: color 150ms ease, opacity 150ms ease;
+  }
+
+  .social-links a:hover,
+  .social-links a:focus-visible {
+    transform: none;
+  }
+}
