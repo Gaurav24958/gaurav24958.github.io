@@ -73,7 +73,7 @@
         </p>
       </header>
 
-      <div id="blogs-grid" class="blogs-grid">
+      <div id="blogs-grid" class="blogs-grid" tabindex="0" role="region" aria-label="Blog posts">
         <noscript>
           <a
             class="blog-card-link"
@@ -111,6 +111,17 @@
           </a>
         </noscript>
       </div>
+
+      <div id="blogs-carousel-controls" class="blogs-carousel-controls" hidden>
+        <button type="button" class="blogs-carousel-btn" data-direction="previous" aria-label="Previous blog">
+          <span aria-hidden="true">←</span>
+        </button>
+        <nav id="blogs-carousel-dots" class="blogs-carousel-dots" aria-label="Choose a blog"></nav>
+        <button type="button" class="blogs-carousel-btn" data-direction="next" aria-label="Next blog">
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <p id="blogs-carousel-status" class="visually-hidden" role="status" aria-live="polite"></p>
     </section>
   </main>
 

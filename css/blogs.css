@@ -37,6 +37,7 @@
   margin: 0.75rem 0 0 0;
 }
 
+/* Desktop: multi-column responsive grid */
 .blogs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
@@ -189,17 +190,96 @@
   color: var(--color-text-muted);
 }
 
+/* Carousel controls hidden on desktop grid */
+.blogs-carousel-controls {
+  display: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes blogCardSlide {
+  0% {
+    transform: scale(0.93);
+    opacity: 0.68;
+  }
+
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0.93);
+    opacity: 0.68;
+  }
+}
+
+/* Mobile: horizontal side-by-side scroll carousel */
 @media (max-width: 768px) {
   .blogs-section {
     margin-bottom: 1.5rem;
   }
 
   .blogs-header {
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
   }
 
   .blogs-grid {
-    gap: 1.5rem;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.5rem;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+    padding-block: 0.25rem 0.75rem;
+    scrollbar-width: none;
+    touch-action: manipulation;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .blogs-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .blogs-grid:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+
+  [data-chapter="ireland"] .blogs-grid:focus-visible {
+    outline-color: #5FD381;
+  }
+
+  .blog-card-link {
+    flex: 0 0 84%;
+    height: auto;
+    scroll-snap-align: center;
+  }
+
+  .blogs-grid--single .blog-card-link {
+    flex: 0 0 100%;
+  }
+
+  /* Keep off-screen horizontal cards visible instead of waiting on vertical scroll reveal */
+  .blogs-grid .blog-card.scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out) !important;
   }
 
   .blog-card__body {
@@ -208,6 +288,123 @@
 
   .blog-card__title {
     font-size: 1.35rem !important;
+  }
+
+  /* Show carousel controls on mobile when there are multiple blogs */
+  .blogs-carousel-controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .blogs-carousel-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-alt);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color 150ms ease, opacity 150ms ease, transform 150ms ease;
+  }
+
+  .blogs-carousel-btn:hover:not(:disabled) {
+    border-color: var(--color-accent);
+  }
+
+  [data-chapter="ireland"] .blogs-carousel-btn:hover:not(:disabled) {
+    border-color: #5FD381;
+  }
+
+  .blogs-carousel-btn:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .blogs-carousel-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .blogs-carousel-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  [data-chapter="ireland"] .blogs-carousel-btn:focus-visible {
+    outline-color: #5FD381;
+  }
+
+  .blogs-carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .blogs-carousel-dot {
+    min-width: 24px;
+    min-height: 24px;
+    padding: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+  }
+
+  .blogs-carousel-dot::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--color-border);
+    opacity: 0.45;
+    transition: width 200ms var(--ease-out), background-color 200ms var(--ease-out), opacity 200ms var(--ease-out);
+  }
+
+  .blogs-carousel-dot[aria-current="true"]::before {
+    width: 22px;
+    background-color: #E8A557;
+    opacity: 1;
+  }
+
+  [data-chapter="ireland"] .blogs-carousel-dot[aria-current="true"]::before {
+    background-color: #5FD381;
+  }
+
+  .blogs-carousel-dot:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
+
+  [data-chapter="ireland"] .blogs-carousel-dot:focus-visible {
+    outline-color: #5FD381;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .blogs-grid {
+    scroll-behavior: smooth;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .blogs-grid:not(.blogs-grid--single) > .blog-card-link {
+      animation: blogCardSlide auto linear both;
+      animation-timeline: view(inline);
+    }
   }
 }
 
@@ -218,7 +415,7 @@
   }
 
   .blogs-header {
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.25rem;
   }
 
   .blogs-subtitle {
@@ -228,7 +425,18 @@
   }
 
   .blogs-grid {
-    gap: 1.25rem;
+    gap: 0.875rem;
+    scroll-padding-inline: 1.25rem;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+  }
+
+  .blog-card-link {
+    flex: 0 0 85%;
+  }
+
+  .blogs-grid--single .blog-card-link {
+    flex: 0 0 100%;
   }
 
   .blogs-grid .blog-card {
@@ -265,9 +473,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .blogs-grid {
+    scroll-behavior: auto;
+  }
+
   .blogs-grid .blog-card,
   .blog-card__image,
-  .blog-card__arrow {
+  .blog-card__arrow,
+  .blogs-carousel-btn,
+  .blogs-carousel-dot::before {
     transition: none !important;
   }
 
