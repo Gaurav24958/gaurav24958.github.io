@@ -1,0 +1,222 @@
+/* Shared Connect Page Styles (India + Ireland Chapters) */
+
+.connect-page,
+.connect-page body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.connect-page body {
+  display: flex;
+  flex-direction: column;
+}
+
+.connect-page main {
+  flex-grow: 1;
+  width: 100%;
+}
+
+.connect-page .site-footer {
+  width: 100%;
+}
+
+.connect-section {
+  margin: 0 0 3rem 0;
+}
+
+.connect-header {
+  margin-bottom: 2rem;
+}
+
+.connect-intro {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  max-width: 60ch;
+  margin: 0.75rem 0 0 0;
+}
+
+/* Dark chapter-themed editorial booking card */
+.connect-card {
+  max-width: 720px;
+  padding: 2rem !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(212, 184, 150, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+[data-chapter="ireland"] .connect-card {
+  border-color: rgba(168, 197, 176, 0.28);
+}
+
+/* Disable scale-hover jitter on interactive container card */
+.connect-card:hover {
+  transform: none !important;
+}
+
+.connect-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.connect-card__badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  color: #E8A557;
+}
+
+[data-chapter="ireland"] .connect-card__badge {
+  color: #5FD381;
+}
+
+.connect-card__tz {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.connect-card__title {
+  font-family: var(--font-heading) !important;
+  font-size: 1.75rem !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  color: var(--color-text) !important;
+  margin: 0 !important;
+}
+
+.connect-card__desc {
+  font-family: var(--font-sans) !important;
+  font-size: 0.98rem !important;
+  line-height: 1.7 !important;
+  color: var(--color-text-muted) !important;
+  margin: 0 !important;
+}
+
+.connect-card__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.connect-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding-top: 1.25rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.connect-card .connect-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  border: 1px solid #E07B39;
+  background-color: #E07B39;
+  color: #1A0F00;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.connect-card .connect-btn:hover {
+  background-color: #E8A557;
+  border-color: #E8A557;
+  color: #1A0F00;
+}
+
+.connect-card .connect-btn:active {
+  transform: scale(0.98);
+}
+
+.connect-card .connect-btn:focus-visible {
+  outline: 2px solid #E8A557;
+  outline-offset: 3px;
+}
+
+[data-chapter="ireland"] .connect-card .connect-btn {
+  background-color: #5FD381;
+  border-color: #5FD381;
+  color: #0D1F15;
+}
+
+[data-chapter="ireland"] .connect-card .connect-btn:hover {
+  background-color: #86E5A3;
+  border-color: #86E5A3;
+  color: #0D1F15;
+}
+
+[data-chapter="ireland"] .connect-card .connect-btn:focus-visible {
+  outline-color: #5FD381;
+}
+
+@media (max-width: 768px) {
+  .connect-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .connect-header {
+    margin-bottom: 1.35rem;
+  }
+
+  .connect-card {
+    padding: 1.4rem !important;
+  }
+
+  .connect-card__title {
+    font-size: 1.45rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .connect-page main.container {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  .connect-intro {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    margin-top: 0.5rem;
+  }
+
+  .connect-card {
+    padding: 1.2rem !important;
+    gap: 1rem;
+  }
+
+  .connect-card__title {
+    font-size: 1.3rem !important;
+  }
+
+  .connect-card__desc {
+    font-size: 0.9rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .connect-card .connect-btn {
+    width: 100%;
+  }
+}
