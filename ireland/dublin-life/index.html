@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-chapter="ireland">
+<html lang="en" data-chapter="ireland" class="dublin-life-page">
 
 <head>
   <!-- Google tag (gtag.js) -->
@@ -29,7 +29,7 @@
   <meta name="twitter:title" content="Gaurav Boob — Dublin Life | Ireland" />
   <meta name="twitter:description" content="Software Engineer and MSc Computer Science candidate at Trinity College Dublin. Explore my India &amp; Ireland chapters, projects, blogs, and 1:1 booking." />
   <meta name="twitter:image" content="https://gaurav.life/assets/og-share.jpg" />
-  <link rel="stylesheet" href="/css/style.css?v=20260605" />
+  <link rel="stylesheet" href="/css/style.css?v=20261206" />
 </head>
 
 <body>
@@ -53,7 +53,7 @@
 
       <div class="nav-right">
         <!-- <a href="/ireland/msc-tcd/">MSc @ TCD</a> -->
-        <a href="/ireland/dublin-life/">Dublin Life</a>
+        <a href="/ireland/dublin-life/" aria-current="page">Dublin Life</a>
         <a href="/ireland/blogs/">Blogs</a>
         <a href="/ireland/connect/" class="nav-connect-link">Connect with Me<span class="nav-badge-new" aria-hidden="true">NEW</span></a>
         <!-- <a href="/ireland/whats-next/">What's Next</a> -->
@@ -73,7 +73,7 @@
       <a href="/ireland/experience/">Experience</a>
       <a href="/ireland/projects/">Projects</a>
       <!-- <a href="/ireland/msc-tcd/">MSc @ TCD</a> -->
-      <a href="/ireland/dublin-life/">Dublin Life</a>
+      <a href="/ireland/dublin-life/" aria-current="page">Dublin Life</a>
       <a href="/ireland/blogs/">Blogs</a>
       <a href="/ireland/connect/" class="nav-connect-link">Connect with Me<span class="nav-badge-new" aria-hidden="true">NEW</span></a>
       <!-- <a href="/ireland/whats-next/">What's Next</a> -->
@@ -81,62 +81,125 @@
     </div>
   </nav>
 
-  <main class="container life-intro page-content">
-    <h1>Dublin Life</h1>
+  <main class="container page-content">
+    <section class="dublin-life-section">
+      <header class="dublin-life-header">
+        <h1>Dublin Life</h1>
 
-    <div class="journey-back-link">
-      <a href="/india/life/">
-        <span class="chapter-arrow">←</span>
-        <span class="chapter-details">
-          <span class="chapter-pre">Previous Chapter</span>
-          <span class="chapter-name">Life in India</span>
-        </span>
-      </a>
-    </div>
+        <div class="journey-back-link">
+          <a href="/india/life/">
+            <span class="chapter-arrow">←</span>
+            <span class="chapter-details">
+              <span class="chapter-pre">Previous Chapter</span>
+              <span class="chapter-name">Life in India</span>
+            </span>
+          </a>
+        </div>
 
-    <div class="wishlist-card">
-      <!-- <div class="wishlist-badge">Chapter Two: Loading</div> -->
-      <h2 class="wishlist-title">Dublin Wishlist</h2>
-      <div class="wishlist-meta">Scheduled: September 2026</div>
-      <p class="wishlist-desc">
-        Just like my chapter in India, I am certain that this next chapter will bring a wealth of new experiences,
-        challenges, and personal growth. I look forward to building new professional connections, embracing the Irish
-        culture, and exploring Dublin's rich landscapes. Below is a curated checklist of places and milestones I plan to
-        check off during my journey.
-      </p>
-      <br>
+        <p class="dublin-life-intro">
+          Settling into Dublin has meant trading Pune's pace for Trinity's cobbles, coastal train rides, and
+          unpredictable rain. Here is a running log of places and moments I wanted to tick off while living here.
+        </p>
 
-      <ul class="wishlist-list">
-        <li class="wishlist-item">
-          <span class="checkbox-custom"></span>
-          <span class="wishlist-text">Connect with the Dublin tech and AI ecosystem</span>
-        </li>
-        <li class="wishlist-item">
-          <span class="checkbox-custom"></span>
-          <span class="wishlist-text">Explore the Long Room at Trinity College Library</span>
-        </li>
-        <li class="wishlist-item">
-          <span class="checkbox-custom"></span>
-          <span class="wishlist-text">Hike the Wicklow Mountains & cliff walks (Bray to Greystones)</span>
-        </li>
-        <li class="wishlist-item">
-          <span class="checkbox-custom"></span>
-          <span class="wishlist-text">Experience traditional session music in local pubs</span>
-        </li>
-        <li class="wishlist-item is-completed">
-          <span class="checkbox-custom is-checked">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </span>
-          <span class="wishlist-text">Visit The Temple Bar</span>
-        </li>
-        <li class="wishlist-item">
-          <span class="checkbox-custom"></span>
-          <span class="wishlist-text">Walk through St. Stephen's Green & Phoenix Park</span>
-        </li>
-      </ul>
-    </div>
+        <a
+          class="dublin-blog-callout"
+          href="https://gaurav24.substack.com/p/one-month-in-dublin-things-im-learning?r=rb3fl&utm_campaign=post&utm_medium=web"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="dublin-blog-callout__label">Substack Essay</span>
+          <span class="dublin-blog-callout__title">My First Month in Dublin ↗</span>
+        </a>
+      </header>
+
+      <div class="dublin-columns">
+        <section class="dublin-panel dublin-panel--done" aria-labelledby="dublin-done-heading">
+          <div class="dublin-panel__header">
+            <h2 id="dublin-done-heading" class="dublin-panel__title">Done so far</h2>
+            <span class="dublin-panel__count">4 done</span>
+          </div>
+          <ul class="dublin-list">
+            <li class="dublin-list__item dublin-list__item--done">
+              <span class="dublin-list__marker" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="dublin-list__text">Walk the Howth cliff path</span>
+            </li>
+            <li class="dublin-list__item dublin-list__item--done">
+              <span class="dublin-list__marker" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="dublin-list__text">Visit Wicklow &amp; see the seals</span>
+            </li>
+            <li class="dublin-list__item dublin-list__item--done">
+              <span class="dublin-list__marker" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="dublin-list__text">Visit The Temple Bar</span>
+            </li>
+            <li class="dublin-list__item dublin-list__item--done">
+              <span class="dublin-list__marker" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="dublin-list__text">Connect with the Dublin tech &amp; AI ecosystem</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="dublin-panel" aria-labelledby="dublin-next-heading">
+          <div class="dublin-panel__header">
+            <h2 id="dublin-next-heading" class="dublin-panel__title">Still on the list</h2>
+            <span class="dublin-panel__count">9 left</span>
+          </div>
+          <ul class="dublin-list">
+            <li class="dublin-list__item">
+              <span class="dublin-list__marker" aria-hidden="true"></span>
+              <span class="dublin-list__text">Visit Galway &amp; walk the Latin Quarter</span>
+            </li>
+            <li class="dublin-list__item">
+              <span class="dublin-list__marker" aria-hidden="true"></span>
+              <span class="dublin-list__text">See the Cliffs of Moher</span>
+            </li>
+            <li class="dublin-list__item">
+              <span class="dublin-list__marker" aria-hidden="true"></span>
+              <span class="dublin-list__text">Explore Glendalough's monastic valley</span>
+            </li>
+            <li class="dublin-list__item">
+              <span class="dublin-list__marker" aria-hidden="true"></span>
+              <span class="dublin-list__text">Tour Kilmainham Gaol</span>
+            </li>
+            <li class="dublin-list__item">
+              <span class="dublin-list__marker" aria-hidden="true"></span>
+              <span class="dublin-list__text">Stroll the Dún Laoghaire East Pier</span>
+            </li>
+            <li class="dublin-list__item">
+              <span class="dublin-list__marker" aria-hidden="true"></span>
+              <span class="dublin-list__text">Explore the Long Room at Trinity College Library</span>
+            </li>
+            <li class="dublin-list__item">
+              <span class="dublin-list__marker" aria-hidden="true"></span>
+              <span class="dublin-list__text">Hike the Bray to Greystones cliff walk</span>
+            </li>
+            <li class="dublin-list__item">
+              <span class="dublin-list__marker" aria-hidden="true"></span>
+              <span class="dublin-list__text">Catch a traditional music session in a local pub</span>
+            </li>
+            <li class="dublin-list__item">
+              <span class="dublin-list__marker" aria-hidden="true"></span>
+              <span class="dublin-list__text">Walk through St. Stephen's Green &amp; Phoenix Park</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

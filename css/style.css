@@ -2,10 +2,10 @@
 @import 'modules/tokens.css';
 @import 'modules/reset.css';
 @import 'modules/base.css';
-@import 'modules/layout.css';
-@import 'modules/nav.css';
+@import 'modules/layout.css?v=20261206';
+@import 'modules/nav.css?v=20261206';
 @import 'modules/components.css';
-@import 'modules/india.css';
+@import 'modules/india.css?v=20261206';
 @import 'modules/ireland.css';
 @import 'life.css';
 @import 'thoughts.css';
