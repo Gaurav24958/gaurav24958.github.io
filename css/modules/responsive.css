@@ -141,7 +141,7 @@
   [data-chapter="india"] .hero-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
-    padding: 0 1.25rem;
+    padding: 0 2rem;
   }
 
   /* photo stack appears FIRST on mobile */
@@ -183,7 +183,7 @@
   }
 
   [data-chapter="india"] .hero-text {
-    padding: 0 1.5rem 1rem;
+    padding: 0 0 1rem;
     text-align: center;
     align-items: center;
   }
@@ -223,7 +223,7 @@
   /* Show and format mobile below-fold About section */
   [data-chapter="india"] .home-about {
     display: block !important;
-    padding: 4rem 0;
+    padding: 2.5rem 0;
   }
 
   [data-chapter="india"] .about-grid {
@@ -233,7 +233,7 @@
 
   [data-chapter="india"] .about-text-col,
   [data-chapter="india"] .about-info-col {
-    padding: 0 1.5rem;
+    padding: 0;
     text-align: left;
   }
 
@@ -755,6 +755,10 @@
   }
 
   section {
+    padding: 2rem 0;
+  }
+
+  [data-chapter="india"] .home-about {
     padding: 2rem 0;
   }
 
