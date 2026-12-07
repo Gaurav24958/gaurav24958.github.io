@@ -4,6 +4,46 @@
  */
 const BLOG_POSTS = [
   {
+    title: 'GOOGLE . STRIPE . AMAZON',
+    subtitle: '44 Days of Interviews, Introspection & Iteration',
+    url: 'https://gaurav24.substack.com/p/amazon-sde-internship-masters-ireland',
+    image: '/assets/blogs/google-stripe-amazon.jpg',
+    imageAlt: '25 Applications, 1 Offer — Sankey funnel diagram from applications to Amazon SDE Intern 2027 offer',
+    publication: 'Substack',
+    date: 'Dec 7, 2026',
+    readingTime: '3 min read',
+  },
+  {
+    title: 'Amazon SDE Internship Interview Experience',
+    subtitle: 'From online assessment to an offer the next day',
+    url: 'https://gaurav24.substack.com/p/amazon-sde-internship-interview-experience-dublin',
+    image: '/assets/blogs/amazon-sde-interview.jpg',
+    imageAlt: 'Amazon SDE Internship Interview — Dublin, Summer 2027, Offer received',
+    publication: 'Substack',
+    date: 'Dec 7, 2026',
+    readingTime: '6 min read',
+  },
+  {
+    title: 'Google SRE Internship Interview Experience',
+    subtitle: 'Two easy OA questions and two coding rounds on a blank IDE',
+    url: 'https://gaurav24.substack.com/p/google-sre-internship-interview-experience-dublin',
+    image: '/assets/blogs/google-sre-interview.jpg',
+    imageAlt: 'Google SRE Internship Interview — Dublin, My interview experience',
+    publication: 'Substack',
+    date: 'Dec 7, 2026',
+    readingTime: '4 min read',
+  },
+  {
+    title: 'Stripe New Grad Interview Experience',
+    subtitle: '15/25 on the OA, then a live round that went wrong',
+    url: 'https://gaurav24.substack.com/p/stripe-new-grad-swe-interview-experience',
+    image: '/assets/blogs/stripe-new-grad-interview.jpg',
+    imageAlt: 'Stripe New Grad Interview — Software Engineer, My interview experience',
+    publication: 'Substack',
+    date: 'Dec 7, 2026',
+    readingTime: '3 min read',
+  },
+  {
     title: 'My First Month in Dublin',
     subtitle:
       "A new city, Master's at Trinity, new beginnings, and a month full of experiences, discoveries, and possibilities.",
